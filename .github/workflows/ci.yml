@@ -1,0 +1,43 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays: catches a Home Assistant release that breaks the theme
+
+jobs:
+  theme:
+    name: theme (no Home Assistant)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install pyyaml
+      - name: the generated files match build.py
+        run: python3 build.py --check
+      - name: unit tests (contrast, names, files, YAML)
+        run: python3 -m unittest -v
+
+  fresh-home-assistant:
+    name: install on a fresh Home Assistant
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@v6
+      - name: Home Assistant in a venv
+        run: |
+          uv venv --python 3.14 /tmp/ha
+          VIRTUAL_ENV=/tmp/ha uv pip install homeassistant pyyaml
+          /tmp/ha/bin/hass --version
+      - name: follow the README's install steps, start it, check the theme loaded
+        run: /tmp/ha/bin/python tools/fresh_ha.py --dir /tmp/fresh-ha --demo
+      - name: Home Assistant's log, if it failed
+        if: failure()
+        run: tail -200 /tmp/fresh-ha/hass.log || true
