@@ -7,16 +7,15 @@
 A dark, warm theme for Home Assistant: a near-black ground, cream text, one lamp gold for anything that is on,
 glass cards, and a floor plan drawn faintly behind everything.
 
-![The Jarvis theme on a fresh Home Assistant, with the layout I use at home](docs/images/demo-desktop.jpg)
+![My own Home Assistant in the Jarvis theme](docs/images/my-flat-desktop.jpg)
 
 <p>
-  <img src="docs/images/demo-phone.jpg" width="260" alt="The same dashboard on a phone">
-  <img src="docs/images/demo-more-info-phone.jpg" width="260" alt="A more-info dialog in the theme">
+  <img src="docs/images/my-flat-phone.jpg" width="250" alt="My dashboard on my phone">
+  <img src="docs/images/demo-phone.jpg" width="250" alt="The same layout on a fresh Home Assistant's demo devices">
+  <img src="docs/images/demo-more-info-phone.jpg" width="250" alt="A more-info dialog in the theme">
 </p>
 
-*These pictures are a fresh Home Assistant 2026.10.2 running its demo devices, with the dashboard layout I use at
-home ([`examples/dashboard.yaml`](examples/dashboard.yaml)). Nothing else is installed, so the headings are in the
-plain font (see [card-mod](#install) below).*
+*A fresh Home Assistant running its demo devices, with the layout in [`examples/dashboard.yaml`](examples/dashboard.yaml).*
 
 ## Why I made it
 
@@ -86,6 +85,8 @@ order, and in each room the things I touch most come first (counted from my Home
 sound, the screen, the air and the robot. Here it is wired to Home Assistant's demo devices so it runs anywhere.
 Paste it into a new dashboard's raw configuration editor and swap in your own devices. It uses built-in cards only,
 so an update can't break it.
+
+![The example dashboard on a fresh Home Assistant's demo devices](docs/images/demo-desktop.jpg)
 
 ## How I checked it
 
