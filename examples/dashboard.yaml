@@ -1,0 +1,241 @@
+# My Home Assistant dashboard ("The Flat"), with Home Assistant's demo devices in place of mine, so it runs anywhere.
+# The same layout as the one I use every day: the rooms in order, the things I touch most first (counted from
+# the logbook), scenes on top, then lights, sound, screen and air. Built-in cards only (heading, tile,
+# markdown), so an update can't break it.
+#
+# Try it on the demo: tools/fresh_ha.py --demo. Or on your own Home Assistant: Settings → Dashboards →
+# Add dashboard → "New dashboard from scratch", open it, ⋮ → Edit dashboard → ⋮ → Raw configuration editor,
+# paste this file, Save, then swap the demo entities for yours (the scenes, sound field, night mode and script
+# come from examples/demo_package.yaml).
+title: The Flat
+views:
+  - title: The Flat
+    path: home
+    icon: mdi:home-heart
+    type: sections
+    max_columns: 3
+    dense_section_placement: true
+    badges:
+      - type: entity
+        entity: weather.demo_weather_south
+        name: Outside
+        show_name: true
+        state_content: [temperature]
+      - type: entity
+        entity: sensor.outside_humidity
+        name: Humidity
+        show_name: true
+        show_icon: false
+      - type: entity
+        entity: lock.front_door
+        name: Front door
+        show_name: true
+      - type: entity
+        entity: sensor.power_consumption
+        name: Power
+        show_name: true
+    sections:
+      - type: grid
+        column_span: 2
+        cards:
+          - type: heading
+            heading: Living room
+            heading_style: title
+            badges:
+              - { type: entity, entity: sensor.outside_temperature }
+              - { type: entity, entity: sensor.outside_humidity }
+          - type: tile
+            entity: scene.evening
+            name: Evening
+            hide_state: true
+            tap_action: { action: perform-action, perform_action: scene.turn_on, target: { entity_id: scene.evening } }
+            icon_tap_action: { action: perform-action, perform_action: scene.turn_on, target: { entity_id: scene.evening } }
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: scene.sunset
+            name: Sunset
+            hide_state: true
+            tap_action: { action: perform-action, perform_action: scene.turn_on, target: { entity_id: scene.sunset } }
+            icon_tap_action: { action: perform-action, perform_action: scene.turn_on, target: { entity_id: scene.sunset } }
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: scene.bright
+            name: Bright
+            hide_state: true
+            tap_action: { action: perform-action, perform_action: scene.turn_on, target: { entity_id: scene.bright } }
+            icon_tap_action: { action: perform-action, perform_action: scene.turn_on, target: { entity_id: scene.bright } }
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: scene.lights_off
+            name: Lights off
+            hide_state: true
+            tap_action: { action: perform-action, perform_action: scene.turn_on, target: { entity_id: scene.lights_off } }
+            icon_tap_action: { action: perform-action, perform_action: scene.turn_on, target: { entity_id: scene.lights_off } }
+            grid_options: { columns: 6 }
+          - { type: heading, heading: Lights, heading_style: subtitle }
+          - type: tile
+            entity: light.living_room_rgbww_lights
+            name: Lantern
+            features_position: inline
+            features: [{ type: light-brightness }]
+            icon_tap_action: { action: toggle }
+            grid_options: { columns: 12 }
+          - type: tile
+            entity: light.ceiling_lights
+            name: Sofa strip
+            features_position: inline
+            features: [{ type: light-brightness }]
+            icon_tap_action: { action: toggle }
+            grid_options: { columns: 12 }
+          - type: tile
+            entity: light.entrance_color_white_lights
+            name: TV light
+            features_position: inline
+            features: [{ type: light-brightness }]
+            icon_tap_action: { action: toggle }
+            grid_options: { columns: 12 }
+          - { type: heading, heading: Sound, heading_style: subtitle }
+          - type: tile
+            entity: media_player.living_room
+            name: Speakers
+            icon: mdi:speaker-multiple
+            features:
+              - { type: media-player-volume-slider, show_mute_button: true }
+            grid_options: { columns: 12 }
+          - type: tile
+            entity: input_select.sound_field
+            name: Sound field
+            hide_state: true
+            color: primary
+            features: [{ type: select-options, style: buttons }]
+            grid_options: { columns: 12 }
+          - type: tile
+            entity: media_player.kitchen
+            name: Music
+            icon: mdi:music
+            state_content: [media_title, media_artist]
+            features: [{ type: media-player-playback }]
+            grid_options: { columns: 12 }
+          - { type: heading, heading: Screen, heading_style: subtitle }
+          - type: tile
+            entity: switch.ac
+            name: TV
+            icon: mdi:television
+            features_position: inline
+            features: [{ type: toggle }]
+            grid_options: { columns: 12 }
+          - type: tile
+            entity: media_player.lounge_room
+            name: Apple TV
+            icon: mdi:apple
+            features: [{ type: media-player-playback }]
+            grid_options: { columns: 12 }
+          - { type: heading, heading: Air, heading_style: subtitle }
+          - type: tile
+            entity: climate.hvac
+            name: Aircon
+            features:
+              - { type: climate-hvac-modes, style: icons, hvac_modes: ["off", cool, heat, dry] }
+              - { type: target-temperature }
+            grid_options: { columns: 12 }
+          - type: tile
+            entity: sensor.carbon_dioxide
+            name: Air
+            features: [{ type: trend-graph, hours_to_show: 24 }]
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: sensor.outside_temperature
+            name: Temperature
+            features: [{ type: trend-graph, hours_to_show: 24 }]
+            grid_options: { columns: 6 }
+          - { type: heading, heading: Robot, heading_style: subtitle }
+          - type: tile
+            entity: vacuum.demo_vacuum_0_ground_floor
+            name: Robot
+            icon: mdi:robot-vacuum
+            features: [{ type: vacuum-commands, commands: [start_pause, return_home] }]
+            grid_options: { columns: 12 }
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bedroom
+            heading_style: title
+          - type: tile
+            entity: light.bed_light
+            name: Desk lamp
+            features_position: inline
+            features: [{ type: light-brightness }]
+            icon_tap_action: { action: toggle }
+            grid_options: { columns: 12 }
+          - type: tile
+            entity: sensor.carbon_monoxide
+            name: Air
+            features: [{ type: trend-graph, hours_to_show: 24 }]
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: climate.heatpump
+            name: Heater
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: cover.hall_window
+            name: Blind
+            features: [{ type: cover-open-close }]
+            grid_options: { columns: 12 }
+      - type: grid
+        cards:
+          - type: heading
+            heading: Kitchen
+            heading_style: title
+          - type: tile
+            entity: light.kitchen_lights
+            name: Island light
+            features_position: inline
+            features: [{ type: light-brightness }]
+            icon_tap_action: { action: toggle }
+            grid_options: { columns: 12 }
+          - type: tile
+            entity: light.office_rgbw_lights
+            name: Fridge light
+            features_position: inline
+            features: [{ type: light-brightness }]
+            icon_tap_action: { action: toggle }
+            grid_options: { columns: 12 }
+          - type: tile
+            entity: switch.decorative_lights
+            name: Arm power
+            icon: mdi:robot-industrial
+            tap_action: { action: toggle, confirmation: { text: "Switch the arm's power? If it is holding a pose, it goes limp." } }
+            icon_tap_action: { action: toggle, confirmation: { text: "Switch the arm's power? If it is holding a pose, it goes limp." } }
+            grid_options: { columns: 12 }
+      - type: grid
+        cards:
+          - type: heading
+            heading: Entrance
+            heading_style: title
+          - type: tile
+            entity: lock.front_door
+            name: Front door
+            grid_options: { columns: 6 }
+          - type: tile
+            entity: script.coming_home
+            name: Coming home
+            hide_state: true
+            tap_action: { action: perform-action, perform_action: script.turn_on, target: { entity_id: script.coming_home } }
+            grid_options: { columns: 6 }
+      - type: grid
+        cards:
+          - type: heading
+            heading: House
+            heading_style: title
+          - type: markdown
+            grid_options: { columns: full }
+            content: >-
+              {% set waiting = states.update | selectattr('state', 'eq', 'on') | list | count %}
+              {% if waiting == 0 %}**Everything is up to date.**{% else %}**{{ waiting }} updates waiting**{% endif %}
+          - type: tile
+            entity: input_boolean.night_mode
+            name: Night mode
+            icon: mdi:weather-night
+            tap_action: { action: toggle }
+            icon_tap_action: { action: toggle }
+            grid_options: { columns: 12 }

@@ -1,0 +1,47 @@
+# The few things my dashboard uses that Home Assistant's demo devices don't have: four scenes, a sound-field
+# choice, night mode and a "coming home" script. Only needed to try examples/dashboard.yaml on the demo.
+# tools/fresh_ha.py --demo installs it as a package:
+#   configuration.yaml → homeassistant: packages: jarvis_demo: !include jarvis_demo.yaml
+scene:
+  - name: Evening
+    icon: mdi:weather-sunset-down
+    entities:
+      light.living_room_rgbww_lights: { state: "on", brightness: 140, color_temp_kelvin: 2400 }
+      light.ceiling_lights: { state: "off" }
+      light.entrance_color_white_lights: { state: "on", brightness: 90, color_temp_kelvin: 2200 }
+  - name: Sunset
+    icon: mdi:weather-sunset
+    entities:
+      light.living_room_rgbww_lights: { state: "on", brightness: 200, rgb_color: [255, 140, 60] }
+      light.entrance_color_white_lights: { state: "on", brightness: 160, rgb_color: [255, 100, 40] }
+  - name: Bright
+    icon: mdi:white-balance-sunny
+    entities:
+      light.living_room_rgbww_lights: { state: "on", brightness: 255, color_temp_kelvin: 4000 }
+      light.ceiling_lights: { state: "on", brightness: 255, color_temp_kelvin: 4000 }
+  - name: Lights off
+    icon: mdi:lightbulb-off-outline
+    entities:
+      light.living_room_rgbww_lights: "off"
+      light.ceiling_lights: "off"
+      light.entrance_color_white_lights: "off"
+
+input_select:
+  sound_field:
+    name: Sound field
+    icon: mdi:surround-sound
+    options: ["3D", "4.1", "2.1", "Off"]
+    initial: "3D"
+
+input_boolean:
+  night_mode:
+    name: Night mode
+    icon: mdi:weather-night
+
+script:
+  coming_home:
+    alias: Coming home
+    icon: mdi:home-import-outline
+    sequence:
+      - action: scene.turn_on
+        target: { entity_id: scene.evening }
