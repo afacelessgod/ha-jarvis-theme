@@ -121,6 +121,6 @@ try {
 } finally {
   chrome.kill();
   await sleep(500);
-  rmSync(PROFILE, { recursive: true, force: true });
+  rmSync(PROFILE, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 }
 process.exit(failed ? 1 : 0);

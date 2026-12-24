@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: "17 3 * * 1"   # Mondays: catches a Home Assistant release that breaks the theme
 
+permissions:
+  contents: read
+
 jobs:
   theme:
     name: theme (no Home Assistant)
@@ -22,9 +25,17 @@ jobs:
         run: python3 -m unittest -v
 
   fresh-home-assistant:
-    name: install on a fresh Home Assistant
+    name: install on a fresh Home Assistant (${{ matrix.way }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - way: one file
+            args: --one-file
+          - way: with the fonts and the example dashboard
+            args: --demo
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,7 +48,7 @@ jobs:
           VIRTUAL_ENV=/tmp/ha uv pip install homeassistant pyyaml
           /tmp/ha/bin/hass --version
       - name: follow the README's install steps, start it, check the theme loaded
-        run: /tmp/ha/bin/python tools/fresh_ha.py --dir /tmp/fresh-ha --demo
+        run: /tmp/ha/bin/python tools/fresh_ha.py --dir /tmp/fresh-ha ${{ matrix.args }}
       - name: Home Assistant's log, if it failed
         if: failure()
         run: tail -200 /tmp/fresh-ha/hass.log || true

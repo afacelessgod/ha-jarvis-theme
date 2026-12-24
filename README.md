@@ -1,30 +1,32 @@
 # Jarvis, a theme for Home Assistant
 
 [![checks](https://github.com/afacelessgod/ha-jarvis-theme/actions/workflows/ci.yml/badge.svg)](https://github.com/afacelessgod/ha-jarvis-theme/actions/workflows/ci.yml)
-![Home Assistant 2026.10](https://img.shields.io/badge/Home%20Assistant-2026.10-18bcf2)
+![Home Assistant 2026.12.3](https://img.shields.io/badge/Home%20Assistant-2026.12.3-18bcf2)
 ![MIT](https://img.shields.io/badge/licence-MIT-e2b86b)
 
 A dark, warm theme for Home Assistant: a near-black ground, cream text, one lamp gold for anything that is on,
 glass cards, and a floor plan drawn faintly behind everything.
 
-![My own Home Assistant in the Jarvis theme](docs/images/my-flat-desktop.jpg)
+![A dashboard in the Jarvis theme, on Home Assistant's demo devices](docs/images/desktop.jpg)
 
 <p>
-  <img src="docs/images/my-flat-phone.jpg" width="250" alt="My dashboard on my phone">
-  <img src="docs/images/demo-phone.jpg" width="250" alt="The same layout on a fresh Home Assistant's demo devices">
-  <img src="docs/images/demo-more-info-phone.jpg" width="250" alt="A more-info dialog in the theme">
+  <img src="docs/images/phone.jpg" width="250" alt="The same dashboard on a phone">
+  <img src="docs/images/more-info-phone.jpg" width="250" alt="The heating dialog on a phone">
+  <img src="docs/images/one-file-phone.jpg" width="250" alt="The theme with only its one file installed, in the phone's own font">
 </p>
 
-*A fresh Home Assistant running its demo devices, with the layout in [`examples/dashboard.yaml`](examples/dashboard.yaml).*
+*Home Assistant 2026.12.3 with its own demo devices and [my dashboard's layout](examples/dashboard.yaml). The first three
+have the optional fonts and headings. The phone on the right has the one file and nothing else.*
+
+It is dark only. If you want a light mode too, look at
+[Frosted Glass](https://github.com/wessamlauf/homeassistant-frosted-glass-themes) or
+[Origami](https://github.com/hazymorning/origami).
 
 ## Why I made it
 
-My flat runs on one home server I call Jarvis. It has a voice, a 4K wall display and a phone remote, and those share
-one look. Home Assistant, which does the actual switching, looked like a different app every time I opened it on my
-phone. So I took the colours and fonts from my wall and my remote and made them into one Home Assistant theme.
-
-If something doesn't work on your setup, an issue with a
-screenshot helps me a lot.
+My flat runs on one server I call Jarvis. It has a voice, a 4K wall display and a phone remote, and those share one
+look. Home Assistant does the actual switching, and every time I opened it on my phone it looked like it belonged to
+somebody else. So I took the colours from my wall and made them into a theme.
 
 ## What it changes
 
@@ -33,48 +35,65 @@ screenshot helps me a lot.
   190 variables in all.
 - **Glass cards**: see-through, blurred, a hairline edge, 22 px corners. Menus and dialogs stay solid enough to read.
 - **Switches** the size of an iPhone's, with a gold track.
-- **Fonts on every page**, Settings included: Instrument Sans for reading, Newsreader in italic for headings.
-- **A floor plan behind the dashboards**, turned 7° and drawn at 8.5 % over a fine grain. It is made up; you can put yours there instead.
+- **A floor plan behind the dashboards**, turned 7° and drawn at 8.5 % over a fine grain. This one is made up; put your
+  own there instead.
+- **Fonts on every page**, Settings included, if you want them: Instrument Sans for reading, Newsreader in italic for
+  headings. Without them the theme uses your device's own font.
 - **Dark only.** It stays dark on a phone that is set to light mode.
 
 ## Install
 
-About five minutes. Works the same on Home Assistant OS, Container and Core; I tested it on 2026.10.2.
+### From the Marketplace
 
-1. Copy two things into your config folder (the one with `configuration.yaml`), with the File editor or Samba
-   add-on, or `scp`:
-   - `themes/jarvis.yaml` → `/config/themes/jarvis.yaml`
-   - the folder `www/jarvis/` → `/config/www/jarvis/`
-2. In `configuration.yaml`, add `extra_module_url` under `frontend:`. A new Home Assistant already has the first
-   two lines:
+Home Assistant's Marketplace was called HACS before 2026.11. The steps are the same.
+
+1. Open it, then the three dots at the top right → **Custom repositories**. Paste
+   `https://github.com/afacelessgod/ha-jarvis-theme`, choose **Theme**, and add it.
+2. Open **Jarvis** in the list and press **Download**.
+3. Pick it: your profile (bottom left) → **Theme** → **Jarvis**. If it isn't in the list yet, run the action
+   `frontend.reload_themes` once in Developer tools → Actions.
+
+To make it everyone's default, run this once in Developer tools → Actions:
+
+```yaml
+action: frontend.set_theme
+data:
+  name: Jarvis
+  name_dark: Jarvis
+```
+
+### By hand
+
+Copy [`themes/jarvis.yaml`](themes/jarvis.yaml) to `/config/themes/jarvis.yaml` and run `frontend.reload_themes`. That one
+file is the whole theme, the floor plan included. A new Home Assistant already reads the `themes` folder; if yours
+doesn't, add this to `configuration.yaml` and restart:
+
+```yaml
+frontend:
+  themes: !include_dir_merge_named themes
+```
+
+### The fonts and the serif headings (optional)
+
+A theme can't carry fonts, so these are two extra steps.
+
+1. Copy the folder `www/jarvis/` to `/config/www/jarvis/` and add the last two lines here, then restart Home Assistant.
+   The small script loads the fonts on every page; a dashboard resource would only load them on some.
    ```yaml
    frontend:
      themes: !include_dir_merge_named themes
      extra_module_url:
        - /local/jarvis/jarvis.js?v=1
    ```
-   That small script loads the fonts on every page. A dashboard resource would only load them on some dashboards.
-3. Restart Home Assistant once (Settings → System → power icon → Restart Home Assistant). Home Assistant only serves
-   `/config/www` if the folder was there when it started, and it reads `extra_module_url` at start.
-4. Pick it: your profile (bottom left) → Theme → Jarvis. To make it everyone's default, run this once in Developer
-   tools → Actions:
-   ```yaml
-   action: frontend.set_theme
-   data:
-     name: Jarvis
-     name_dark: Jarvis
-   ```
-5. Optional: [card-mod](https://github.com/thomasloven/lovelace-card-mod) puts the headings in the italic serif.
-   Home Assistant's heading card has no font setting a theme can reach, so without card-mod they stay in
-   Instrument Sans and nothing else changes.
-
-To update, copy the files again and run the action `frontend.reload_themes`.
+2. Install [card-mod](https://github.com/thomasloven/lovelace-card-mod) from the Marketplace. Home Assistant's heading
+   card has no font setting a theme can reach, so the italic headings need it. Nothing else does.
 
 ## Make it yours
 
-- **Your own floor plan**: `python3 build.py --plan your-plan.svg`, then copy `www/jarvis/plan.svg` again. Any line
+- **Your own floor plan**: `python3 build.py --plan your-plan.svg`, then copy `themes/jarvis.yaml` by hand. Any line
   drawing with a `viewBox` works; its colours don't matter, because the script recolours, turns and fades it.
-  `--plan none` leaves only the grain.
+  `--plan none` leaves only the grain. Before you put a picture of it online: a floor plan of a real flat can lead people
+  to its address, which is why the one here is made up.
 - **Colours**: they are all at the top of [`build.py`](build.py). Change one, run `python3 build.py`, and
   `python3 -m unittest` tells you if any text became hard to read. Only Python's standard library is needed.
 
@@ -86,14 +105,13 @@ sound, the screen, the air and the robot. Here it is wired to Home Assistant's d
 Paste it into a new dashboard's raw configuration editor and swap in your own devices. It uses built-in cards only,
 so an update can't break it.
 
-![The example dashboard on a fresh Home Assistant's demo devices](docs/images/demo-desktop.jpg)
-
 ## How I checked it
 
 - **On a fresh Home Assistant, from these steps alone.** [`tools/fresh_ha.py`](tools/fresh_ha.py) lets Home Assistant
-  write its own first configuration, follows the install steps above, runs Home Assistant's config check, starts it,
-  and then asks it whether the theme really loaded. On 2026.10.2 all its checks pass: 9 of 9 files served, 190 of
-  190 variables loaded, the default theme reads back as Jarvis. CI runs the same script on every push.
+  write its own first configuration, installs the theme, runs Home Assistant's config check, starts it, and then asks
+  it whether the theme really loaded. It does that twice: once with the one file only, the way the Marketplace copies
+  it, and once with the fonts. On 2026.12.3 every check passes both times. GitHub runs the same script on every push and
+  every Monday, so I find out when a Home Assistant release breaks something.
 - **Contrast**, measured with the WCAG formula (`python3 build.py --contrast`). A test fails if any pair drops below
   its minimum: 4.5:1 for text, 3:1 for icons and controls.
 
@@ -116,7 +134,7 @@ so an update can't break it.
 
 - **Size**: the three fonts are cut down to Latin letters, 370 KB instead of 1.14 MB.
 - **The pictures** come from [`tools/shoot.mjs`](tools/shoot.mjs), headless Chrome on that fresh install. For each
-  picture it prints what the page actually used: theme Jarvis, ground `#14120f`, Instrument Sans loaded.
+  picture it prints what the page really used: the theme, the ground colour and the fonts that loaded.
 
 ## What it doesn't do
 
@@ -124,9 +142,8 @@ so an update can't break it.
 - Serif headings need card-mod (above).
 - A brightness slider takes the bulb's own colour. That's Home Assistant, not the theme: a pink bulb gives a pink
   slider.
-- I haven't tried installing it through HACS yet.
-- I have only tested it on Home Assistant 2026.10. Home Assistant renames its variables now and then, so if
-  something looks wrong after an update, please open an issue.
+- I have tested it on Home Assistant 2026.12.3 and 2026.10. Home Assistant renames its variables now and then, so if
+  something looks wrong after an update, please open an issue with a screenshot.
 
 ## How Home Assistant reads a theme
 
@@ -139,4 +156,6 @@ theme, outside `modes`.
 
 The fonts are [Newsreader](https://github.com/productiontype/Newsreader) by Production Type and
 [Instrument Sans](https://github.com/Instrument/instrument-sans) by Instrument, both under the SIL Open Font License
-1.1 (the licence files sit next to the fonts). Everything else is mine, under the [MIT licence](LICENSE).
+1.1 (the licence files sit next to the fonts). Everything else is under the [MIT licence](LICENSE).
+
+I build with AI tools. The look, the decisions and the months of living with it are mine.
