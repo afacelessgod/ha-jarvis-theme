@@ -1,0 +1,27 @@
+name: Something looks wrong
+description: A card, a dialog or a page that the theme makes worse
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong?
+      description: Drag a picture in here. Please look first whether your address or a floor plan is on it.
+    validations:
+      required: true
+  - type: input
+    id: card
+    attributes:
+      label: Which card or page?
+      placeholder: Tile card with a slider, or Settings
+  - type: input
+    id: version
+    attributes:
+      label: Home Assistant and browser
+      placeholder: 2026.12.3, the app on an iPhone
+  - type: checkboxes
+    id: other
+    attributes:
+      label: And
+      options:
+        - label: It also looks wrong with Home Assistant's own dark theme
+        - label: I installed the fonts and the headings too
