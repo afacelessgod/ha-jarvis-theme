@@ -7,7 +7,9 @@
 A dark, warm theme for Home Assistant: a near-black ground, cream text, one lamp gold for anything that is on,
 glass cards, and a floor plan drawn faintly behind everything.
 
-![A dashboard in the Jarvis theme, on Home Assistant's demo devices](docs/images/desktop.jpg)
+<img src="docs/images/loop.webp" width="100%" alt="One Home Assistant dashboard in two halves: on the left as it comes, on the right dark and warm with the Jarvis theme. The line between them glows and moves away until the whole page has the theme. Somebody presses Sunset and three lamps turn orange, red and pink, then opens the lantern on a phone and makes it violet, and the page behind the phone turns violet too.">
+
+*Home Assistant's own demo house, once as it comes and once with the theme.*
 
 <p>
   <img src="docs/images/phone.jpg" width="250" alt="The same dashboard on a phone">
@@ -15,7 +17,7 @@ glass cards, and a floor plan drawn faintly behind everything.
   <img src="docs/images/one-file-phone.jpg" width="250" alt="The theme with only its one file installed, in the phone's own font">
 </p>
 
-*Home Assistant 2026.12.3 with its own demo devices and [my dashboard's layout](examples/dashboard.yaml). The first three
+*Home Assistant 2026.12.3 with [my dashboard's layout](examples/dashboard.yaml). The big picture and the first two phones
 have the optional fonts and headings. The phone on the right has the one file and nothing else.*
 
 It is dark only. If you want a light mode too, look at
@@ -29,6 +31,8 @@ look. Home Assistant does the actual switching, and every time I opened it on my
 somebody else. So I took the colours from my wall and made them into a theme.
 
 ## What it changes
+
+![A dashboard in the Jarvis theme, on Home Assistant's demo devices](docs/images/desktop.jpg)
 
 - **Every colour in the new interface.** Home Assistant draws almost everything from two colour ramps; the theme
   swaps them for a gold one and a warm grey one, and sets the older names too, for cards that still read those.
